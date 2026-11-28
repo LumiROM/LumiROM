@@ -12,6 +12,7 @@
 ## Fixes
 - **Brief pop-ups work again.** Samsung's compact "Brief" notification pop-ups were being turned off by the build: the same step that disables Galaxy AI also disabled the flag that enables them, so the edge lighting service started and gave up ("not Support"). The flag is now always on and Brief shows its pop-up again. The "Detailed" style was never affected.
 - **No more freezes with Telegram.** Opening Telegram's login screen ("Start Messaging") could leave the GPU at 100 % with nothing being drawn: the whole phone crawled at seconds per frame until Telegram was force-stopped. Telegram now renders through ANGLE (the GLES-on-Vulkan layer already in the system), which keeps that same screen at 0-3 %. Everything else keeps the normal driver.
+- One boot-time error is gone: the Samsung eSE daemon (`sem_daemon`) could not start on this port and logged a fatal linker failure on every boot. It is no longer started, since it has nothing to run against here. NFC itself is unaffected.
 - The incremental OTA now really flashes `boot.img` when it differs from the previous build. It used to ship the file and never install it, so a kernel update could be missed.
 - `build_info.txt` records the real `kernel_version` (read from the device boot image) and `base_firmware_version` (taken from the base firmware itself when the local image cache is used).
 - The recovery banner for the SM-A325M now says `a32m` instead of `a32`, matching the package name and the OTA manifest.

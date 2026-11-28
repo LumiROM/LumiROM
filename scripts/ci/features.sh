@@ -51,6 +51,7 @@ case "${1:-}" in
     props)
         rom_apply_prop_features "$FIRM_DIR"
         rom_force_angle_telegram "$FIRM_DIR"
+        rom_disable_sem_daemon "$FIRM_DIR"
         ;;
     mods)
         mods_add "$FIRM_DIR"

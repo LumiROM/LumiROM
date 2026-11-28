@@ -176,3 +176,24 @@ rom_replace_otacerts() {
     echo "${GREEN}otacerts.zip replaced at $OUT_OTACERTS${RESET}"
     unzip -l "$OUT_OTACERTS"
 }
+
+# sem_daemon is the Samsung eSE/SPI daemon started by system/etc/init/sem.rc on
+# boot_completed. It cannot link on this port: libspictrl.so needs the
+# eSESpiMwIpc* symbols that libsec_semRil.so should export, and the only
+# libsec_semRil.so in the tree (system and A34 base alike) is a stub with an
+# empty dynamic symbol table; the real implementation lives in a vendor this
+# port does not have (checked the A15 one too).
+#
+# The daemon does nothing useful without it, so skip the start instead of
+# logging a fatal linker failure on every boot. NFC itself is unaffected.
+rom_disable_sem_daemon() {
+    local EXTRACTED_FIRM_DIR="$1"
+    local RC="$EXTRACTED_FIRM_DIR/system/system/etc/init/sem.rc"
+
+    [ -f "$RC" ] || return 0
+
+    if grep -q '^[[:space:]]*start sem_daemon' "$RC"; then
+        sed -i -E 's|^([[:space:]]*)start sem_daemon|# start sem_daemon disabled: libsec_semRil has no eSESpi symbols on this port|' "$RC"
+        echo "${GREEN}Disabled sem_daemon (unlinkable on this port)${RESET}"
+    fi
+}
