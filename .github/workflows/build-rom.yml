@@ -286,6 +286,8 @@ jobs:
     if: ${{ !inputs.zip_img && needs.build.outputs.can_ota == 'true' }}
 
     steps:
+    - uses: actions/checkout@v7
+
     - name: Download OTA manifests
       uses: actions/download-artifact@v8
       with:
