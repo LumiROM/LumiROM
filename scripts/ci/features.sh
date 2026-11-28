@@ -39,6 +39,7 @@ case "${1:-}" in
         rom_patch_fstab_erofs "$FIRM_DIR"
         rom_tune_vendor_swappiness "$FIRM_DIR"
         rom_disable_av1_codec "$FIRM_DIR"
+        rom_install_mali_r32p1 "$FIRM_DIR"
         ;;
     stock-config)
         rom_apply_stock_config "$FIRM_DIR"
@@ -49,6 +50,7 @@ case "${1:-}" in
         ;;
     props)
         rom_apply_prop_features "$FIRM_DIR"
+        rom_force_angle_telegram "$FIRM_DIR"
         ;;
     mods)
         mods_add "$FIRM_DIR"

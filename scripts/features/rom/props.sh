@@ -42,6 +42,9 @@ rom_apply_floating_feature() {
     #========== EDGE ==========#
     rom_update_floating_feature "SEC_FLOATING_FEATURE_COMMON_CONFIG_EDGE" "panel"
     rom_update_floating_feature "SEC_FLOATING_FEATURE_SYSTEMUI_CONFIG_EDGELIGHTING_FRAME_EFFECT" "frame_effect"
+    # Gates EdgeLightingService, which draws the "brief" notification pop-ups.
+    # The AI-disable path used to turn this off, which silently removed pop-ups.
+    rom_update_floating_feature "SEC_FLOATING_FEATURE_SYSTEMUI_SUPPORT_BRIEF_NOTIFICATION" "TRUE"
 
     #========== SCREEN RECORDER ==========#
     rom_update_floating_feature "SEC_FLOATING_FEATURE_FRAMEWORK_SUPPORT_SCREEN_RECORDER" "TRUE"
