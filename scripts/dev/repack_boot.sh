@@ -14,7 +14,7 @@
 
 set -uo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")/../.."
+cd "$(dirname "${BASH_SOURCE[0]}")/../.." || exit 1
 
 KERNEL="${1:?usage: repack_boot.sh <Image.gz> [base-boot.img] [output.img]}"
 BASE="${2:-LumiROM/Devices/SM-A325F/boot.img}"
