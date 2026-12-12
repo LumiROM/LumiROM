@@ -125,9 +125,14 @@ samloader_version() {
     echo "$pda"
 }
 
+# Reports the mirrored version, whether the bucket changed and the version it
+# replaced, so the workflow can tell "updated" from "already up to date".
+# $1 version, $2 changed (1/0, default 0), $3 previous version.
 emit_version() {
     if [ -n "${GITHUB_OUTPUT:-}" ]; then
         echo "version=$1" >> "$GITHUB_OUTPUT"
+        echo "changed=${2:-0}" >> "$GITHUB_OUTPUT"
+        echo "previous=${3:-}" >> "$GITHUB_OUTPUT"
     fi
 }
 
@@ -293,7 +298,7 @@ cmd_mirror() {
 
     if [ "$latest" = "$remote" ]; then
         echo "Bucket is already up to date."
-        emit_version "$remote"
+        emit_version "$remote" 0 "$remote"
         return 0
     fi
 
@@ -308,7 +313,7 @@ cmd_mirror() {
     fw_prepare_partitions "$IMGS_DIR"
 
     cmd_push "$remote"
-    emit_version "$remote"
+    emit_version "$remote" 1 "${latest:-}"
 }
 
 case "${1:-}" in
