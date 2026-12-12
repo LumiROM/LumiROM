@@ -39,6 +39,7 @@ jobs:
         deps_install
 
     - name: Mirror the latest base firmware
+      id: mirror
       env:
         HF_USER: ${{ vars.HF_USER }}
         HF_TOKEN: ${{ secrets.HF_TOKEN }}
@@ -46,3 +47,36 @@ jobs:
         BASE_CSC: EUX
         BASE_IMEI: "353117555323497"
       run: bash scripts/firmware/fw_bucket.sh mirror
+
+    # Always reports, including the weekly "nothing changed" run, so silence
+    # means the workflow did not run at all.
+    - name: Telegram notification
+      if: always()
+      env:
+        TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+        TELEGRAM_TO: ${{ secrets.TELEGRAM_TO }}
+        CHANGED: ${{ steps.mirror.outputs.changed }}
+        VERSION: ${{ steps.mirror.outputs.version }}
+        PREVIOUS: ${{ steps.mirror.outputs.previous }}
+        JOB_STATUS: ${{ job.status }}
+        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+      run: |
+        if [ "$JOB_STATUS" != "success" ]; then
+          text="❌ Falló el mirror del firmware base"
+          [ -n "$VERSION" ] && text="$text (versión $VERSION)"
+          text="$text — $RUN_URL"
+        elif [ "$CHANGED" = "1" ]; then
+          if [ -n "$PREVIOUS" ]; then
+            text="🆕 Firmware base actualizado: $PREVIOUS → $VERSION"
+          else
+            text="🆕 Firmware base publicado por primera vez: $VERSION"
+          fi
+        else
+          text="✅ Sin actualización: el firmware base sigue en $VERSION"
+        fi
+
+        curl -sS --max-time 20 -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+          --data-urlencode "chat_id=${TELEGRAM_TO}" \
+          --data-urlencode "text=${text}" \
+          -d disable_web_page_preview=true >/dev/null
+        echo "Telegram: $text"
