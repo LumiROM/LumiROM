@@ -1,0 +1,46 @@
+name: Feature request
+description: Suggest a feature or improvement for LumiROM
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device (if relevant)
+      options:
+        - All supported devices
+        - Galaxy A32 (SM-A325F/M)
+        - Galaxy A22 (SM-A225F)
+        - Galaxy F22 (SM-E225F)
+        - Galaxy M32 (SM-M325F)
+        - Other MTK G80 device
+    validations:
+      required: false
+  - type: textarea
+    id: feature
+    attributes:
+      label: What would you like?
+      description: Describe the feature or change clearly
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why would it be useful?
+      description: What problem does it solve, or who would benefit?
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: Alternatives considered
+      description: Is there a workaround or another ROM/app that already does this?
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this has not been requested yet
+          required: true

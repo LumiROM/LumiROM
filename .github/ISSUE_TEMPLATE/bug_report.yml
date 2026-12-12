@@ -1,0 +1,107 @@
+name: Bug report
+description: Report a bug in LumiROM
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please fill in every required field — without device, version and logs, most bugs cannot be reproduced or fixed.
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      description: Which device are you using?
+      options:
+        - Galaxy A32 (SM-A325F)
+        - Galaxy A32 (SM-A325M)
+        - Galaxy A22 (SM-A225F)
+        - Galaxy F22 (SM-E225F)
+        - Galaxy M32 (SM-M325F)
+        - Other MTK G80 device
+    validations:
+      required: true
+  - type: input
+    id: lumirom-version
+    attributes:
+      label: LumiROM version
+      description: Exact version and build, for example 9.0.4 Stable
+      placeholder: "9.0.4 Stable"
+    validations:
+      required: true
+  - type: input
+    id: vendor
+    attributes:
+      label: Vendor firmware
+      description: Vendor version you flashed from, if you know it
+      placeholder: "A325FXXSCDYB2"
+    validations:
+      required: false
+  - type: dropdown
+    id: install-type
+    attributes:
+      label: Installation type
+      options:
+        - Clean flash
+        - Dirty flash / update
+        - OTA update (LumiFota)
+    validations:
+      required: true
+  - type: dropdown
+    id: rooted
+    attributes:
+      label: Rooted?
+      options:
+        - "No"
+        - "Yes (Magisk)"
+        - "Yes (other)"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug clearly
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Step by step, so it can be reproduced on another device
+      placeholder: |
+        1. Go to ...
+        2. Tap ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+      description: What should have happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: logcat, dmesg or last_kmsg if relevant. Paste links or attach files. For reboots, logs are essential.
+    validations:
+      required: false
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots / video / extra info
+      description: Attach screenshots or a video if they help show the problem
+    validations:
+      required: false
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Before submitting
+      options:
+        - label: I searched existing issues and this bug has not been reported yet
+          required: true
+        - label: I am on the latest LumiROM version for my device, or I explained why not
+          required: true

@@ -1,0 +1,37 @@
+name: Support / question
+description: Ask for help installing or using LumiROM
+title: "[Support]: "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please check the documentation first: https://lumirom.qzz.io
+        If your question is not answered there, fill this in.
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options:
+        - Galaxy A32 (SM-A325F)
+        - Galaxy A32 (SM-A325M)
+        - Galaxy A22 (SM-A225F)
+        - Galaxy F22 (SM-E225F)
+        - Galaxy M32 (SM-M325F)
+        - Other MTK G80 device
+    validations:
+      required: true
+  - type: input
+    id: lumirom-version
+    attributes:
+      label: LumiROM version
+      placeholder: "9.0.4 Stable"
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: What are you trying to do, and what have you already tried?
+    validations:
+      required: true
