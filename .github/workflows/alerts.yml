@@ -30,6 +30,10 @@ jobs:
           since=$(date -u -d '31 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
           text=""
 
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            text="✅ Alerts de LumiROM funcionando"
+          fi
+
           runs=$(curl -s "https://api.github.com/repos/LumiROM/LumiROM/actions/runs?status=failure&per_page=5")
           failed=$(echo "$runs" | jq -r --arg since "$since" \
             '.workflow_runs[] | select(.created_at >= $since) | "❌ \(.name) (\(.head_branch)): \(.html_url)"')
