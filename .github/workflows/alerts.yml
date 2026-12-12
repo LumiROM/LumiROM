@@ -53,9 +53,14 @@ jobs:
             exit 0
           fi
 
-          curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
+          response=$(curl -s -X POST "https://api.telegram.org/bot${TELEGRAM_TOKEN}/sendMessage" \
             --data-urlencode "chat_id=${TELEGRAM_TO}" \
             --data-urlencode "text=${text}" \
-            --data-urlencode "disable_web_page_preview=true" > /dev/null
+            --data-urlencode "disable_web_page_preview=true")
+
+          echo "$response" | jq -e '.ok == true' > /dev/null || {
+            echo "Telegram error: $response"
+            exit 1
+          }
 
           echo "Notification sent."
