@@ -86,7 +86,7 @@ body:
     id: logs
     attributes:
       label: Logs
-      description: logcat, dmesg or last_kmsg if relevant. Paste links or attach files. For reboots, logs are essential. [How to capture logs](https://lumirom.qzz.io/logs/)
+      description: logcat, dmesg or last_kmsg if relevant. Paste links or attach files. For reboots, logs are essential. <a href="https://lumirom.qzz.io/logs/" target="_blank" rel="noopener noreferrer">How to capture logs</a>
     validations:
       required: false
   - type: textarea
