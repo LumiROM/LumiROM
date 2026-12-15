@@ -1,0 +1,101 @@
+name: Issue triage
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v8
+        with:
+          script: |
+            const issue = context.payload.issue;
+            const body = issue.body || '';
+
+            const field = (label) => {
+              const match = body.match(new RegExp(`### ${label}\\s*\\n+([^\\n]+)`));
+              return match ? match[1].trim() : '';
+            };
+
+            const deviceLabels = {
+              'Galaxy A32 (SM-A325F)': 'device: a32',
+              'Galaxy A32 (SM-A325M)': 'device: a32m',
+              'Galaxy A22 (SM-A225F)': 'device: a22',
+              'Galaxy F22 (SM-E225F)': 'device: f22',
+              'Galaxy M32 (SM-M325F)': 'device: m32',
+              'Other MTK G80 device': 'device: other',
+            };
+            const installLabels = {
+              'Clean flash': 'install: clean',
+              'Dirty flash / update': 'install: dirty',
+              'OTA update (LumiFota)': 'install: ota',
+            };
+
+            const wanted = [
+              deviceLabels[field('Device')],
+              installLabels[field('Installation type')],
+            ].filter(Boolean);
+
+            // Only bug reports carry these fields; anything else is left alone.
+            if (wanted.length === 0) return;
+
+            const existing = issue.labels.map((l) => l.name);
+            const toAdd = wanted.filter((l) => !existing.includes(l));
+            if (toAdd.length > 0) {
+              await github.rest.issues.addLabels({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                labels: toAdd,
+              });
+            }
+
+            const logs = field('Logs');
+            const hasLogs = logs && logs !== '_No response_';
+            if (hasLogs) return;
+
+            const marker = '<!-- lumirom-logs-request -->';
+            const comments = await github.paginate(
+              github.rest.issues.listComments,
+              {
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+              }
+            );
+            if (comments.some((c) => (c.body || '').includes(marker))) return;
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              body: [
+                marker,
+                'Thanks for the report! To look into this we need logs from when the problem happens — a logcat captured while reproducing it is what lets us actually diagnose it.',
+                '',
+                '<details>',
+                '<summary>How to capture a logcat</summary>',
+                '',
+                'With a PC:',
+                '',
+                '1. Enable **USB debugging** in Settings → Developer options and connect the phone to your PC.',
+                '2. Clear the old log: `adb logcat -c`',
+                '3. Start capturing and reproduce the problem: `adb logcat -v threadtime > logcat.txt`',
+                '4. Stop with `Ctrl+C` and attach `logcat.txt` here (zip it if it is large). Please mention the exact time it happened.',
+                '',
+                'If the phone rebooted or crashed, run this right afterwards instead: `adb logcat -b main,system,crash,events -v threadtime -d > logcat.txt`',
+                '',
+                'Full guide, including how to do it without a PC: https://lumirom.qzz.io',
+                '',
+                'Quick heads-up: logs can contain personal data like phone numbers or notification text, so give the file a quick look before attaching it.',
+                '',
+                '</details>',
+                '',
+                'Once the logs are here we can dig in.',
+              ].join('\n'),
+            });
