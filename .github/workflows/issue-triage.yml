@@ -90,7 +90,7 @@ jobs:
                 '',
                 'If the phone rebooted or crashed, run this right afterwards instead: `adb logcat -b main,system,crash,events -v threadtime -d > logcat.txt`',
                 '',
-                'Full guide, including how to do it without a PC: https://lumirom.qzz.io',
+                'Full guide, including how to do it without a PC: https://lumirom.qzz.io/logs',
                 '',
                 'Quick heads-up: logs can contain personal data like phone numbers or notification text, so give the file a quick look before attaching it.',
                 '',
