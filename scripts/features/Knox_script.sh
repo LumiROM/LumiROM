@@ -231,9 +231,19 @@ knox_patch_knox_guard() {
     throw p0
     '
     knox_replace_smali_method "$FILE" "$METHOD_NAME_1" "$REPLACE_BODY_1"
-    rm -rf "$FIRM_DIR/system/system/priv-app/KnoxGuard"
-    rm -rf "$FIRM_DIR/system/system_ext/priv-app/KnoxGuard"
-    rm -rf "$FIRM_DIR/system_ext/priv-app/KnoxGuard"
+
+    # A17 (One UI 9) ships the hardened Knox Guard 3.0 architecture
+    # (KnoxGuard30Service + IntegritySeUtil). Its boot/setup-wizard check
+    # locks the device with error 8135 if com.samsung.android.kgclient
+    # (KnoxGuard/Device Services) is missing or modified. Keep the client
+    # app on those bases instead of deleting it like the legacy KG path.
+    if [ -f "${1}/smali_classes2/com/samsung/android/knoxguard30/service/KnoxGuard30Service.smali" ]; then
+        echo "${YELLOW} - Hardened Knox Guard 3.0 detected: keeping com.samsung.android.kgclient (removing it triggers lock 8135).${RESET}"
+    else
+        rm -rf "$FIRM_DIR/system/system/priv-app/KnoxGuard"
+        rm -rf "$FIRM_DIR/system/system_ext/priv-app/KnoxGuard"
+        rm -rf "$FIRM_DIR/system_ext/priv-app/KnoxGuard"
+    fi
 }
 
 knox_patch_ssrm() {
