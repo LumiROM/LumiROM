@@ -95,7 +95,9 @@ class BuildConfig:
     incremental_from: str = ""
 
     def to_args(self) -> list[str]:
-        args = ["-s", self.stock, "-c", self.csc.upper(), "-i", self.imei]
+        args = ["-s", self.stock, "-c", self.csc.upper()]
+        if self.imei.strip():
+            args += ["-i", self.imei.strip()]
         if self.maintainer:
             args += ["-m", self.maintainer]
         if not self.use_mods:
@@ -134,9 +136,7 @@ class BuildConfig:
             errors.append("CSC / region is required.")
         elif not CSC_RE.match(self.csc):
             errors.append("CSC must be exactly 3 letters.")
-        if not self.imei:
-            errors.append("IMEI is required.")
-        elif not IMEI_RE.match(self.imei):
+        if self.imei and not IMEI_RE.match(self.imei):
             errors.append("IMEI must be exactly 15 digits.")
         if not self.maintainer:
             errors.append("Maintainer is required.")

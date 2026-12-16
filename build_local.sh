@@ -93,14 +93,14 @@ wait_jobs() {
 usage() {
     echo "LumiROM local builder"
     echo ""
-    echo "Usage: bash build_local.sh -s <STOCK_DEVICE> -c <CSC> -i <IMEI> [options]"
+    echo "Usage: bash build_local.sh -s <STOCK_DEVICE> -c <CSC> [options]"
     echo ""
     echo "Required:"
     echo "  -s, --stock <SM-XXXXX>     Your phone model (must be supported)"
     echo "  -c, --csc <XXX>            Region code of the base firmware (3 letters)"
-    echo "  -i, --imei <15 digits>     Valid IMEI of the base device"
     echo ""
     echo "Optional:"
+    echo "  -i, --imei <15 digits>     Valid IMEI of the base device (default: BASE_IMEI from LumiROM/Devices/base.conf)"
     echo "  -t, --target <SM-XXXXX>    Base device to port from (auto-derived from stock if omitted)"
     echo "  -m, --maintainer <name>    Maintainer name (default: git config user.name)"
     echo "      --no-mods              Exclude mods (LumiFota app, Vulkan fix, VoLTE fix, tweaks, wallpapers)"
@@ -147,6 +147,12 @@ parse_args() {
     done
 }
 
+base_conf_value() {
+    local KEY="$1"
+    [ -f LumiROM/Devices/base.conf ] || return 0
+    sed -n "s/^${KEY}=//p" LumiROM/Devices/base.conf | head -n 1 | tr -d '\r'
+}
+
 # =====================================================================
 #  Interactive wizard for missing values
 #  A175F imei = 351788360112929
@@ -163,8 +169,16 @@ run_wizard() {
     fi
 
     if [ -z "$TARGET_IMEI" ]; then
-        echo "Tip: example IMEIs for each base device are listed above."
-        read -rp "IMEI of the base device (15 digits): " TARGET_IMEI
+        local BASE_DEVICE BASE_IMEI
+        BASE_DEVICE="$(base_conf_value BASE_DEVICE)"
+        BASE_IMEI="$(base_conf_value BASE_IMEI)"
+        if [ -n "$BASE_IMEI" ] && { [ -z "$TARGET_DEVICE" ] || [ "$TARGET_DEVICE" = "$BASE_DEVICE" ]; }; then
+            TARGET_IMEI="$BASE_IMEI"
+            echo "Using base IMEI from LumiROM/Devices/base.conf: $TARGET_IMEI"
+        else
+            echo "Tip: example IMEIs for each base device are listed above."
+            read -rp "IMEI of the base device (15 digits): " TARGET_IMEI
+        fi
     fi
 
     if [ -z "$LUMIROM_MAINTAINER" ]; then

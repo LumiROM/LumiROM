@@ -183,7 +183,7 @@ cd LumiROM
 > ```
 
 #### 2. Choose your options:
-Only the stock model, region and IMEI are required - everything else has a default:
+Only the stock model and region are required - everything else has a default (the IMEI falls back to `BASE_IMEI` from `LumiROM/Devices/base.conf`):
 
 ```bash
 bash build_local.sh -s SM-A325F -c EUX -i 351788360112929
@@ -195,7 +195,7 @@ This is the official profile: AI is disabled by default. Add `--ai` if you want 
 | :--- | :--- |
 | `-s, --stock` | Your phone model - must be one of the supported models (e.g. `SM-A325F`) |
 | `-c, --csc` | Region code of the base firmware (e.g. `DBT`) |
-| `-i, --imei` | A valid 15-digit IMEI of the base device - you can find examples inside `build_local.sh` |
+| `-i, --imei` | Optional valid 15-digit IMEI of the base device - defaults to `BASE_IMEI` from `LumiROM/Devices/base.conf` |
 | `-t, --target` | Base device to port from - auto-derived from your stock model if omitted |
 | `-m, --maintainer` | Your name - defaults to your git username |
 | `--no-mods` | Exclude mods (LumiFota app, Vulkan fix, VoLTE fix, tweaks, wallpapers) |
@@ -269,7 +269,7 @@ python3 -m scripts.tui
 ```
 
 #### 4. Fill the form and build:
-On the right panel, choose your **Stock device**, type the **CSC/region** (3 letters, always uppercased automatically) and the **IMEI** of the base device, then set your **Maintainer** name. You can also toggle mods, optional Galaxy AI, the BPF-legacy option, image-only ZIP delivery and an incremental build. The exact command is always previewed on the left.
+On the right panel, choose your **Stock device**, type the **CSC/region** (3 letters, always uppercased automatically) and, optionally, the **IMEI** of the base device (it defaults to `BASE_IMEI` in `base.conf`), then set your **Maintainer** name. You can also toggle mods, optional Galaxy AI, the BPF-legacy option, image-only ZIP delivery and an incremental build. The exact command is always previewed on the left.
 
 Press **Start Build** and the build runs in the terminal panel on the left. Since it is a real terminal, colors, progress bars and `sudo` prompts all work as usual - type your password there when asked.
 

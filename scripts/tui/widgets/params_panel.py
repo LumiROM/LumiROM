@@ -22,8 +22,8 @@ class ParamsPanel(VerticalScroll):
         yield Label("CSC / region (3 letters)", classes="field-label")
         yield Input(placeholder="e.g. EUX", restrict=r"[A-Za-z]*", max_length=3, id="csc")
 
-        yield Label("IMEI of the base device (15 digits)", classes="field-label")
-        yield Input(placeholder="15 digits", restrict=r"[0-9]*", max_length=15, id="imei")
+        yield Label("IMEI of the base device (optional)", classes="field-label")
+        yield Input(placeholder="15 digits (defaults to base.conf)", restrict=r"[0-9]*", max_length=15, id="imei")
         yield Static("", id="imei-tip", classes="hint")
 
         yield Label("Maintainer", classes="field-label")
@@ -86,6 +86,6 @@ class ParamsPanel(VerticalScroll):
         example = example_imei_for(stock)
         tip = self.query_one("#imei-tip", Static)
         if example:
-            tip.update(f"Tip: example IMEI for {stock} base device -> {example}")
+            tip.update(f"Optional: defaults to {example} from LumiROM/Devices/base.conf")
         else:
             tip.update("")
