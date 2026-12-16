@@ -239,7 +239,7 @@ rom_apply_prop_features() {
     rom_build_prop "$EXTRACTED_FIRM_DIR" "debug.hwui.skia_atrace_enabled" "false"
     rom_build_prop "$EXTRACTED_FIRM_DIR" "debug.renderengine.backend" "skiaglthreaded"
 	rom_build_prop "$EXTRACTED_FIRM_DIR" "ro.telephony.sim_slots.count" "2"
-    rom_build_prop "$EXTRACTED_FIRM_DIR" "ro.frp.pst" "/dev/block/by-name/persistent"
+    rom_build_prop "$EXTRACTED_FIRM_DIR" "ro.frp.pst" ""
     rom_build_prop "$EXTRACTED_FIRM_DIR" "ro.factory.model" "$STOCK_DEVICE"
     rom_build_prop "$EXTRACTED_FIRM_DIR" "ro.surface_flinger.protected_contents" "false"
     rom_build_prop "$EXTRACTED_FIRM_DIR" "persist.audio.voip.enabled" "true"
