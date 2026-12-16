@@ -19,8 +19,8 @@ class ParamsPanel(VerticalScroll):
             id="stock",
         )
 
-        yield Label("CSC / region (3 letters)", classes="field-label")
-        yield Input(placeholder="e.g. EUX", restrict=r"[A-Za-z]*", max_length=3, id="csc")
+        yield Label("CSC / region (optional)", classes="field-label")
+        yield Input(placeholder="e.g. EUX (defaults to base.conf)", restrict=r"[A-Za-z]*", max_length=3, id="csc")
 
         yield Label("IMEI of the base device (optional)", classes="field-label")
         yield Input(placeholder="15 digits (defaults to base.conf)", restrict=r"[0-9]*", max_length=15, id="imei")

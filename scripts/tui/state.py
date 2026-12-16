@@ -95,7 +95,9 @@ class BuildConfig:
     incremental_from: str = ""
 
     def to_args(self) -> list[str]:
-        args = ["-s", self.stock, "-c", self.csc.upper()]
+        args = ["-s", self.stock]
+        if self.csc.strip():
+            args += ["-c", self.csc.strip().upper()]
         if self.imei.strip():
             args += ["-i", self.imei.strip()]
         if self.maintainer:
@@ -132,9 +134,7 @@ class BuildConfig:
             errors.append("Stock device is required.")
         elif self.stock not in list_devices():
             errors.append(f"Unsupported stock device: {self.stock}.")
-        if not self.csc:
-            errors.append("CSC / region is required.")
-        elif not CSC_RE.match(self.csc):
+        if self.csc and not CSC_RE.match(self.csc):
             errors.append("CSC must be exactly 3 letters.")
         if self.imei and not IMEI_RE.match(self.imei):
             errors.append("IMEI must be exactly 15 digits.")

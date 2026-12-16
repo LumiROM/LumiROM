@@ -93,13 +93,13 @@ wait_jobs() {
 usage() {
     echo "LumiROM local builder"
     echo ""
-    echo "Usage: bash build_local.sh -s <STOCK_DEVICE> -c <CSC> [options]"
+    echo "Usage: bash build_local.sh -s <STOCK_DEVICE> [options]"
     echo ""
     echo "Required:"
     echo "  -s, --stock <SM-XXXXX>     Your phone model (must be supported)"
-    echo "  -c, --csc <XXX>            Region code of the base firmware (3 letters)"
     echo ""
     echo "Optional:"
+    echo "  -c, --csc <XXX>            Region code of the base firmware (default: BASE_CSC from LumiROM/Devices/base.conf)"
     echo "  -i, --imei <15 digits>     Valid IMEI of the base device (default: BASE_IMEI from LumiROM/Devices/base.conf)"
     echo "  -t, --target <SM-XXXXX>    Base device to port from (auto-derived from stock if omitted)"
     echo "  -m, --maintainer <name>    Maintainer name (default: git config user.name)"
@@ -118,7 +118,7 @@ usage() {
     ls LumiROM/Devices 2>/dev/null || echo "  (run this script from the repository root)"
     echo ""
     echo "Examples:"
-    echo "  bash build_local.sh -s SM-A325F -c EUX -i 351788360112929"
+    echo "  bash build_local.sh -s SM-A325F"
     echo "  bash build_local.sh -s SM-A225F -c INS -i 358212589089183 --ai --img-zip"
 }
 
@@ -164,14 +164,21 @@ run_wizard() {
         read -rp "Stock device (SM-XXXXX): " STOCK_DEVICE
     fi
 
+    local BASE_DEVICE BASE_CSC BASE_IMEI
+    BASE_DEVICE="$(base_conf_value BASE_DEVICE)"
+    BASE_CSC="$(base_conf_value BASE_CSC)"
+    BASE_IMEI="$(base_conf_value BASE_IMEI)"
+
     if [ -z "$TARGET_CSC" ]; then
-        read -rp "CSC/Region (3 letters, e.g. DBT): " TARGET_CSC
+        if [ -n "$BASE_CSC" ] && { [ -z "$TARGET_DEVICE" ] || [ "$TARGET_DEVICE" = "$BASE_DEVICE" ]; }; then
+            TARGET_CSC="$BASE_CSC"
+            echo "Using base CSC from LumiROM/Devices/base.conf: $TARGET_CSC"
+        else
+            read -rp "CSC/Region (3 letters, e.g. DBT): " TARGET_CSC
+        fi
     fi
 
     if [ -z "$TARGET_IMEI" ]; then
-        local BASE_DEVICE BASE_IMEI
-        BASE_DEVICE="$(base_conf_value BASE_DEVICE)"
-        BASE_IMEI="$(base_conf_value BASE_IMEI)"
         if [ -n "$BASE_IMEI" ] && { [ -z "$TARGET_DEVICE" ] || [ "$TARGET_DEVICE" = "$BASE_DEVICE" ]; }; then
             TARGET_IMEI="$BASE_IMEI"
             echo "Using base IMEI from LumiROM/Devices/base.conf: $TARGET_IMEI"
