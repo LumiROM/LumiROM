@@ -30,7 +30,10 @@ mod_device_match() {
     local DEVICES
     local DEV
 
-    DEVICES="$(mod_prop_get "$MOD_DIR/module.prop" devices)"
+    DEVICES="$(mod_prop_get "$MOD_DIR/module.prop" affected_devices)"
+    if [ -z "$DEVICES" ]; then
+        DEVICES="$(mod_prop_get "$MOD_DIR/module.prop" devices)"
+    fi
     [ -z "$DEVICES" ] && return 0
 
     IFS=', ' read -r -a DEV_LIST <<< "$DEVICES"
