@@ -127,7 +127,7 @@ pkg_create_flashable_zip() {
             KERNEL_VERSION="$DETECTED_KERNEL_VERSION"
         fi
 
-        # Base (Galaxy A34) firmware the images were unpacked from, when known.
+        # Base (Galaxy A17 4G) firmware the images were unpacked from, when known.
         # fw_prepare_partitions prunes IMGs/, so the marker lives in FIRM_DIR; the
         # IMGS_DIR lookup keeps builds made before that change working.
         BASE_FW_VERSION=""

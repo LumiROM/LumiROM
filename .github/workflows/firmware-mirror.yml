@@ -43,9 +43,9 @@ jobs:
       env:
         HF_USER: ${{ vars.HF_USER }}
         HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        BASE_MODEL: SM-A346B
+        BASE_MODEL: SM-A175F
         BASE_CSC: EUX
-        BASE_IMEI: "353117555323497"
+        BASE_IMEI: "351788360112929"
       run: bash scripts/firmware/fw_bucket.sh mirror
 
     # Always reports, including the weekly "nothing changed" run, so silence

@@ -53,9 +53,9 @@ jobs:
     secrets: inherit
     with:
       devices: '["SM-A325F", "SM-A325M", "SM-M325F", "SM-A225F", "SM-E225F"]'
-      target_device: SM-A346B
+      target_device: SM-A175F
       target_csc: EUX
-      target_imei: "353117555323497"
+      target_imei: "351788360112929"
       destination: ${{ inputs.DESTINATION }}
       use_mods: ${{ inputs.USE_MODS }}
       use_galaxy_ai: ${{ inputs.USE_GALAXY_AI }}

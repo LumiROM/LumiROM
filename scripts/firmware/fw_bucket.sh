@@ -2,9 +2,9 @@
 #
 # Hugging Face bucket mirror for the base firmware images.
 #
-# Every LumiROM device is built from the same base firmware (Galaxy A34), and
+# Every LumiROM device is built from the same base firmware (Galaxy A17 4G), and
 # the build only needs the extracted partition images (the vendor image comes
-# from the per-device vendor download). Downloading that 8.3 GB firmware from
+# from the per-device vendor download). Downloading that 7.4 GB firmware from
 # Samsung in every CI leg cost ~15 min per leg; the mirror keeps the extracted
 # images in a public bucket instead.
 #
@@ -27,11 +27,11 @@
 #   IMGS_DIR, FIRM_DIR    Working directories (defaults: <repo>/IMGs, <repo>/FIRMWARE).
 #   BASE_MODEL/BASE_CSC/BASE_IMEI
 #                         Base firmware to mirror. Fall back to TARGET_*, then to
-#                         the A34/EUX defaults used by the workflows.
+#                         the A17/EUX defaults used by the workflows.
 #   BASE_PARTITIONS       Images kept in the mirror (default: system,product,odm,system_ext).
 #
 # The version recorded in latest.txt is the PDA of the Samsung release
-# (e.g. A346BXXUHGZJ8), which is enough to detect a new base firmware.
+# (e.g. A175FXXS8DZK3), which is enough to detect a new base firmware.
 
 set -eo pipefail
 
@@ -44,9 +44,9 @@ HF_TOKEN="${HF_TOKEN:-}"
 # the owner is fixed: forks build from it without configuring anything.
 FW_BUCKET_DEFAULT="LuminousJD418/FW"
 BUCKET_ID="${FW_BUCKET:-$FW_BUCKET_DEFAULT}"
-BASE_MODEL="${BASE_MODEL:-${TARGET_DEVICE:-SM-A346B}}"
+BASE_MODEL="${BASE_MODEL:-${TARGET_DEVICE:-SM-A175F}}"
 BASE_CSC="${BASE_CSC:-${TARGET_CSC:-EUX}}"
-BASE_IMEI="${BASE_IMEI:-${TARGET_IMEI:-353117555323497}}"
+BASE_IMEI="${BASE_IMEI:-${TARGET_IMEI:-351788360112929}}"
 BASE_PARTITIONS="${BASE_PARTITIONS:-system,product,odm,system_ext}"
 # fw_prepare_partitions keeps only the partitions listed here.
 export BUILD_PARTITIONS="${BUILD_PARTITIONS:-product,vendor,odm,system_ext,system}"

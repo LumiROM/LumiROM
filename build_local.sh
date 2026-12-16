@@ -118,7 +118,7 @@ usage() {
     ls LumiROM/Devices 2>/dev/null || echo "  (run this script from the repository root)"
     echo ""
     echo "Examples:"
-    echo "  bash build_local.sh -s SM-A325F -c EUX -i 353117555323497"
+    echo "  bash build_local.sh -s SM-A325F -c EUX -i 351788360112929"
     echo "  bash build_local.sh -s SM-A225F -c INS -i 358212589089183 --ai --img-zip"
 }
 
@@ -149,7 +149,7 @@ parse_args() {
 
 # =====================================================================
 #  Interactive wizard for missing values
-#  A346B imei = 353117555323497
+#  A175F imei = 351788360112929
 # =====================================================================
 run_wizard() {
     if [ -z "$STOCK_DEVICE" ]; then

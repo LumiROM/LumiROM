@@ -1,6 +1,6 @@
 # LumiROM architecture
 
-LumiROM takes Samsung's Galaxy A34 (SM-A346B) firmware as the base and turns it
+LumiROM takes Samsung's Galaxy A17 4G (SM-A175F) firmware as the base and turns it
 into a flashable One UI 9 ROM for five MediaTek devices:
 
 | Model | Codename | Notes |
@@ -11,14 +11,14 @@ into a flashable One UI 9 ROM for five MediaTek devices:
 | SM-A225F | a22 | |
 | SM-E225F | f22 | |
 
-Everything else (system, product, odm, system_ext) comes from the A34 base; only
+Everything else (system, product, odm, system_ext) comes from the A17 base; only
 the vendor image and the boot image are per device.
 
 ## Pipeline
 
 ```
                  ┌─────────────────────────────┐
- Samsung  ──────▶│ FAC zip (8.3 GB)            │
+ Samsung  ──────▶│ FAC zip (7.4 GB)            │
  (samloader)     └──────────────┬──────────────┘
                                 │ 7z → tar → lz4
                                 ▼
@@ -95,7 +95,7 @@ template/                   recovery template: update-binary and updater-script 
 
 ## Concepts
 
-**Base vs target device.** `TARGET_DEVICE` (SM-A346B) is the firmware source;
+**Base vs target device.** `TARGET_DEVICE` (SM-A175F) is the firmware source;
 `STOCK_DEVICE` is the phone being built. `fw_get_base_device` resolves it from
 `LumiROM/Devices/base.conf` once it has checked that the device has a config
 directory, and the TUI reads the same file.
@@ -124,7 +124,7 @@ Both run in the `features-vendor` step; the CPU governor default is a kernel
 config, not something the ROM patches at runtime.
 
 **Build metadata.** `build_info.txt` inside every package records the codename,
-version, fingerprint, `base_firmware_version` (the A34 release the images came
+version, fingerprint, `base_firmware_version` (the A17 release the images came
 from, when the FW bucket was used) and `kernel_version`, which is read from the
 device's prebuilt `boot.img` by `scripts/utils/kernel_version.py`.
 

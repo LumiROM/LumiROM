@@ -51,5 +51,6 @@
         <permission name="com.sec.android.app.clockpackage.permission.READ_WCCONTENT"/>	
 		<permission name="com.samsung.systemui.permission.KEYGUARD_IMAGE"/>
 		<permission name="android.permission.ACCESS_VIBRATOR_STATE"/>
+		<permission name="com.samsung.android.permission.ACCESS_SYSTEM_KEY_DISPATCHING"/>
     </signature-permissions>
 </permissions>

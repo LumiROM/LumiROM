@@ -126,7 +126,7 @@ Open your forked repository.
 #### 3. Set Your Device Model:
 Fill in the `STOCK_DEVICE` and `TARGET_DEVICE` options:
 - `STOCK_DEVICE`: your phone's model. If it is present in the /LumiROM/Devices folder of this repository (see [Supported Devices](#supported-devices)), the tool will work for your device. If not, it will not work.
-- `TARGET_DEVICE`, `TARGET_CSC` and `TARGET_IMEI`: the base firmware model (`SM-A346B`, Galaxy A34), a region code and a valid 15-digit IMEI of that base device.
+- `TARGET_DEVICE`, `TARGET_CSC` and `TARGET_IMEI`: the base firmware model (`SM-A175F`, Galaxy A17 4G), a region code and a valid 15-digit IMEI of that base device.
 
 > [!NOTE]
 > The `All Devices` workflow (Matrix) is only intended for the developer, as it builds LumiROM for every supported device at once in a single run. If you are building from a fork, always use the `LumiROM Tools` workflow instead.
@@ -186,7 +186,7 @@ cd LumiROM
 Only the stock model, region and IMEI are required - everything else has a default:
 
 ```bash
-bash build_local.sh -s SM-A325F -c DBT -i 353117555323497
+bash build_local.sh -s SM-A325F -c EUX -i 351788360112929
 ```
 
 This is the official profile: AI is disabled by default. Add `--ai` if you want to build with Galaxy AI.
@@ -229,7 +229,7 @@ bash scripts/firmware/cache_manager.sh clear     # Clear cached images
 ```
 
 > [!TIP]
-> The base firmware (Galaxy A34) is identical for every supported device, so I keep it unpacked in a public Hugging Face bucket. A local build pulls the images from that public bucket in a couple of minutes instead of downloading ~8.3 GB from Samsung (no configuration needed); if the bucket is unreachable it falls back to Samsung automatically. Maintainers can refresh the bucket with `bash scripts/firmware/fw_bucket.sh mirror` (it also runs weekly in Actions as `Firmware mirror`).
+> The base firmware (Galaxy A17 4G) is identical for every supported device, so I keep it unpacked in a public Hugging Face bucket. A local build pulls the images from that public bucket in a couple of minutes instead of downloading ~7.4 GB from Samsung (no configuration needed); if the bucket is unreachable it falls back to Samsung automatically. Maintainers can refresh the bucket with `bash scripts/firmware/fw_bucket.sh mirror` (it also runs weekly in Actions as `Firmware mirror`).
 
 > [!IMPORTANT]
 > If you're building locally, the script logs everything it does. If something fails, please report the error to me via GitHub issues or on my [Telegram channel](https://t.me/LumiROMs), attaching the LOGS folder.
