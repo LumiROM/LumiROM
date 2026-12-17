@@ -44,6 +44,69 @@ apps_apply_sed_patch() {
     sed -i "$EXPR" "$TARGET"
 }
 
+
+apps_is_optical_fod_device() {
+    local FLOATING_FEATURE
+    if [ -n "${STOCK_FLOATING_FEATURE:-}" ]; then
+        FLOATING_FEATURE="$STOCK_FLOATING_FEATURE"
+    else
+        FLOATING_FEATURE="${DEVICES_DIR:-$(pwd)/LumiROM/Devices}/$STOCK_DEVICE/floating_feature.xml"
+    fi
+
+    [ -f "$FLOATING_FEATURE" ] || return 1
+    grep -q '<SEC_FLOATING_FEATURE_BIOAUTH_CONFIG_FINGERPRINT_FEATURES>[^<]*optical' "$FLOATING_FEATURE"
+}
+
+apps_apply_optical_fod() {
+    echo ""
+    if [ "$#" -ne 3 ]; then
+        echo "Usage: ${FUNCNAME[0]} <DECOMPILED_SECSETTINGS_DIR> <DECOMPILED_FRAMEWORK_DIR> <DECOMPILED_SERVICES_DIR>"
+        echo "  Applies the optical FOD patches (framework, services and SecSettings)."
+        return 1
+    fi
+
+    local SECSETTINGS_DIR="$1"
+    local FRAMEWORK_DIR="$2"
+    local SERVICES_DIR="$3"
+
+    if ! apps_is_optical_fod_device; then
+        echo "${YELLOW}Optical FOD patches skipped (non-optical fingerprint sensor).${RESET}"
+        return 0
+    fi
+
+    echo "${BLUE}============ Optical FOD ============${RESET}"
+
+    local PATCH_DIR
+    PATCH_DIR="$(pwd)/scripts/patches/optical_fod"
+    local COMPONENT DIR PATCH
+    for COMPONENT in framework.jar services.jar SecSettings.apk; do
+        case "$COMPONENT" in
+            framework.jar) DIR="$FRAMEWORK_DIR" ;;
+            services.jar) DIR="$SERVICES_DIR" ;;
+            SecSettings.apk) DIR="$SECSETTINGS_DIR" ;;
+        esac
+        if [ ! -d "$DIR" ]; then
+            echo "${RED}Optical FOD: directory not found: $DIR${RESET}"
+            return 1
+        fi
+        while IFS= read -r PATCH; do
+            [ -n "$PATCH" ] || continue
+            if [ "$COMPONENT" = "framework.jar" ] && [ "${KEEP_STOCK_FRAMEWORK:-false}" = "true" ]; then
+                echo "${YELLOW} - Skipping $COMPONENT patch (diagnostic stock framework build)${RESET}"
+                continue
+            fi
+            echo "   - $COMPONENT/$(basename "$PATCH")"
+            if ! patch -p1 -E --no-backup-if-mismatch -d "$DIR" < "$PATCH" >/dev/null 2>&1; then
+                echo "${RED}Optical FOD: failed to apply $(basename "$PATCH")${RESET}"
+                return 1
+            fi
+        done < <(find "$PATCH_DIR/$COMPONENT" -name '*.patch' 2>/dev/null | sort -n)
+    done
+
+    find "$SECSETTINGS_DIR" "$FRAMEWORK_DIR" "$SERVICES_DIR" \( -name '*.orig' -o -name '*.rej' \) -delete 2>/dev/null || true
+    echo "${GREEN} - Optical FOD patches applied${RESET}"
+}
+
 apps_patch_secsettings() {
     echo ""
     if [ "$#" -ne 1 ]; then

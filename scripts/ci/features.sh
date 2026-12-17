@@ -91,6 +91,7 @@ case "${1:-}" in
         else
             knox_disable_signature_verification "$WORK_DIR/framework"
         fi
+        apps_apply_optical_fod "$WORK_DIR/SecSettings" "$WORK_DIR/framework" "$WORK_DIR/services"
         apps_patch_secsettings "$WORK_DIR/SecSettings"
         apps_patch_setupwizard "$WORK_DIR/SecSetupWizard_Global"
         apps_add_lumisettings "$WORK_DIR/SecSettings" "$WORK_DIR/framework" "$WORK_DIR/services" "$WORK_DIR/SecSettingsIntelligence"
