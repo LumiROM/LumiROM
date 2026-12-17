@@ -1,0 +1,7 @@
+id=engmodefix
+name=A34 Engmode HIDL libs
+version=1.0
+versionCode=1
+author=Luminous418
+description=Use the A34 HIDL Engmode client libraries required by the MediaTek G80 vendor.
+order=45
