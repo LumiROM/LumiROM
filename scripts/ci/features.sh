@@ -90,6 +90,7 @@ case "${1:-}" in
             echo "Diagnostic build: skipping signature verification and KnoxPatch (stock framework.jar)"
         else
             knox_disable_signature_verification "$WORK_DIR/framework"
+            rom_patch_view_frame_rate_logging "$WORK_DIR/framework"
         fi
         apps_apply_optical_fod "$WORK_DIR/SecSettings" "$WORK_DIR/framework" "$WORK_DIR/services"
         apps_patch_secsettings "$WORK_DIR/SecSettings"

@@ -237,6 +237,32 @@ rom_fix_vndk() {
     fi
 }
 
+# Patch framework.jar: remove the per-draw setRequestedFrameRate logging in View.
+# It builds a stack trace for every Compose view draw, which made Quick Settings
+# noticeably janky on the A32 port.
+rom_patch_view_frame_rate_logging() {
+    if [ "$#" -ne 1 ]; then
+        echo "Usage: ${FUNCNAME[0]} <DECOMPILED_FRAMEWORK_DIR>"
+        return 1
+    fi
+
+    local FRAMEWORK_DIR="$1"
+    local FILE="$FRAMEWORK_DIR/smali_classes4/android/view/View.smali"
+    local PATCH="$(pwd)/scripts/patches/framework/0001-Silence-setRequestedFrameRate-logging.patch"
+
+    if [ ! -f "$FILE" ]; then
+        echo "${RED}rom_patch_view_frame_rate_logging: View.smali not found${RESET}"
+        return 1
+    fi
+
+    if ! patch -p1 --no-backup-if-mismatch -d "$FRAMEWORK_DIR" < "$PATCH" >/dev/null 2>&1; then
+        echo "${RED}rom_patch_view_frame_rate_logging: failed to apply view logging patch${RESET}"
+        return 1
+    fi
+
+    echo "${GREEN} - Silenced View.setRequestedFrameRate logging${RESET}"
+}
+
 rom_fix_system_ext() {
     if [ "$#" -ne 1 ]; then
         echo "Usage: ${FUNCNAME[0]} <EXTRACTED_FIRM_DIR>"
