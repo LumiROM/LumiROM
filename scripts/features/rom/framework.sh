@@ -248,7 +248,8 @@ rom_patch_view_frame_rate_logging() {
 
     local FRAMEWORK_DIR="$1"
     local FILE="$FRAMEWORK_DIR/smali_classes4/android/view/View.smali"
-    local PATCH="$(pwd)/scripts/patches/framework/0001-Silence-setRequestedFrameRate-logging.patch"
+    local PATCH
+    PATCH="$(pwd)/scripts/patches/framework/0001-Silence-setRequestedFrameRate-logging.patch"
 
     if [ ! -f "$FILE" ]; then
         echo "${RED}rom_patch_view_frame_rate_logging: View.smali not found${RESET}"
