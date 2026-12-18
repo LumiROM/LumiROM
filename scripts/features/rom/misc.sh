@@ -107,32 +107,24 @@ rom_apply_stock_config() {
     # Fix duplicate property-context prefixes (prevents init fatal bootloop).
     rom_fix_property_contexts "$EXTRACTED_FIRM_DIR"
 
-    # A17 Knox Guard 3.0 runs com.samsung.android.kgclient as vendor_kg (5959)
-    # in its system_ext seapp_contexts. Older target vendors (A32) don't define
-    # that AID in /vendor/etc/passwd, which makes selinux_android_setcontext
-    # abort the app process at boot.
-    rom_add_vendor_kg_aid "$EXTRACTED_FIRM_DIR"
-
+    # A17 Knox Guard 3.0 defines com.samsung.android.kgclient as vendor_kg in
+    # system_ext seapp_contexts. The client package is removed by the deknox
+    # step, so drop that unused context instead of patching vendor/passwd.
+    rom_remove_kgclient_seapp "$EXTRACTED_FIRM_DIR"
 }
 
-rom_add_vendor_kg_aid() {
+rom_remove_kgclient_seapp() {
     local EXTRACTED_FIRM_DIR="${1%/}"
-    local PASSWD="$EXTRACTED_FIRM_DIR/vendor/etc/passwd"
     local SEAPP
 
-    [ -f "$PASSWD" ] || return 0
-    if [ -f "$EXTRACTED_FIRM_DIR/system/system_ext/etc/selinux/system_ext_seapp_contexts" ]; then
-        SEAPP="$EXTRACTED_FIRM_DIR/system/system_ext/etc/selinux/system_ext_seapp_contexts"
-    elif [ -f "$EXTRACTED_FIRM_DIR/system_ext/etc/selinux/system_ext_seapp_contexts" ]; then
-        SEAPP="$EXTRACTED_FIRM_DIR/system_ext/etc/selinux/system_ext_seapp_contexts"
-    else
-        return 0
-    fi
-
-    if grep -q 'user=vendor_kg' "$SEAPP" && ! grep -q '^vendor_kg:' "$PASSWD"; then
-        printf '\nvendor_kg::5959:5959::/:/bin/sh\n' >> "$PASSWD"
-        echo "${GREEN}Added vendor_kg (5959) to vendor/etc/passwd${RESET}"
-    fi
+    for SEAPP in \
+        "$EXTRACTED_FIRM_DIR/system/system_ext/etc/selinux/system_ext_seapp_contexts" \
+        "$EXTRACTED_FIRM_DIR/system_ext/etc/selinux/system_ext_seapp_contexts"; do
+        if [ -f "$SEAPP" ] && grep -q 'name=com.samsung.android.kgclient' "$SEAPP"; then
+            sed -i '/name=com\.samsung\.android\.kgclient/d' "$SEAPP"
+            echo "${GREEN}Removed com.samsung.android.kgclient from seapp_contexts${RESET}"
+        fi
+    done
 }
 
 rom_kick() {
