@@ -5,4 +5,3 @@ versionCode=1
 author=Luminous418
 description=Restores the Galaxy A34 Bluetooth APEX on the A17 base for compatibility with the A32/A22 family Android 12 vendor.
 order=35
-affected_devices=SM-A325F,SM-A325M,SM-M325F,SM-A225F,SM-A225M,SM-E225F,SM-M225F
