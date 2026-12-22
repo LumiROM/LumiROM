@@ -40,6 +40,7 @@ case "${1:-}" in
         rom_tune_vendor_swappiness "$FIRM_DIR"
         rom_disable_av1_codec "$FIRM_DIR"
         rom_install_mali_r32p1 "$FIRM_DIR"
+        rom_patch_hwcomposer_lagfix "$FIRM_DIR"
         ;;
     stock-config)
         rom_apply_stock_config "$FIRM_DIR"
@@ -52,6 +53,9 @@ case "${1:-}" in
         rom_apply_prop_features "$FIRM_DIR"
         rom_force_angle_telegram "$FIRM_DIR"
         rom_disable_sem_daemon "$FIRM_DIR"
+        rom_apply_surfaceflinger_lagfix "$FIRM_DIR"
+        rom_install_sysui_boost "$FIRM_DIR"
+        rom_install_aot_app_compile "$FIRM_DIR"
         ;;
     mods)
         mods_add "$FIRM_DIR"

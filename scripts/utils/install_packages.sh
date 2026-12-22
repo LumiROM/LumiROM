@@ -71,6 +71,8 @@ deps_install_debian() {
         fontconfig
         python3-protobuf
         libprotobuf32t64
+        qemu-user-static
+        bubblewrap
     )
 
     echo "Searching for repository updates..."
@@ -131,6 +133,8 @@ deps_install_arch() {
         python-protobuf
         protobuf
         android-tools
+        qemu-user-static
+        bubblewrap
     )
 
     # xxd is provided by vim, which conflicts with the tinyxxd/xxd packages.
