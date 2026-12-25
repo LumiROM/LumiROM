@@ -16,7 +16,7 @@
 
     <!-- Capture resolution - BACK -->
     <local name="BACK_CAMERA_RESOLUTION_FULL_RATIO" value="4624x2084" />
-    <local name="BACK_CAMERA_RESOLUTION_4BY3_LARGE" value="9248x6936" />
+    <local name="BACK_CAMERA_RESOLUTION_4BY3_LARGE" value="4624x3468" />
     <local name="BACK_CAMERA_RESOLUTION_4BY3_MEDIUM" value="4624x3468" />
     <local name="BACK_CAMERA_RESOLUTION_16BY9_LARGE" value="4624x2604" />
     <local name="BACK_CAMERA_RESOLUTION_16BY9_MEDIUM" value="4624x2604" />
@@ -26,7 +26,7 @@
 
     <!-- Capture resolution - FRONT -->
     <local name="FRONT_CAMERA_RESOLUTION_FULL_RATIO" value="4000x1800" />
-    <local name="FRONT_CAMERA_RESOLUTION_4BY3_LARGE" value="5184x3888" />
+    <local name="FRONT_CAMERA_RESOLUTION_4BY3_LARGE" value="4000x3000" />
     <local name="FRONT_CAMERA_RESOLUTION_4BY3_MEDIUM" value="4000x3000" />
     <local name="FRONT_CAMERA_RESOLUTION_16BY9_LARGE" value="4000x2250" />
     <local name="FRONT_CAMERA_RESOLUTION_16BY9_MEDIUM" value="4000x2250" />
@@ -36,7 +36,13 @@
 
     <!-- Capture resolution - SUPER -->
     <local name="BACK_CAMERA_RESOLUTION_SUPER_RESOLUTION" value="9248x6936" />
+    <local name="BACK_CAMERA_RESOLUTION_HIGH_RESOLUTION_16BY9" value="9248x6936" />
+    <local name="BACK_CAMERA_RESOLUTION_HIGH_RESOLUTION_1BY1" value="9248x6936" />
+    <local name="BACK_CAMERA_RESOLUTION_HIGH_RESOLUTION_FULL_RATIO" value="9248x6936" />
     <local name="FRONT_CAMERA_RESOLUTION_SUPER_RESOLUTION" value="5184x3888" />
+    <local name="FRONT_CAMERA_RESOLUTION_HIGH_RESOLUTION_16BY9" value="5184x3888" />
+    <local name="FRONT_CAMERA_RESOLUTION_HIGH_RESOLUTION_1BY1" value="5184x3888" />
+    <local name="FRONT_CAMERA_RESOLUTION_HIGH_RESOLUTION_FULL_RATIO" value="5184x3888" />
 
     <!-- Back wide camera resolution -->
     <local name="BACK_WIDE_CAMERA_RESOLUTION_4BY3_LARGE" value="3264x2448" />
@@ -63,6 +69,7 @@
     <local name="BACK_NIGHT_SHOT_LOW_PERFORMANCE_CAMERA_RESOLUTION_FULL_RATIO" value="4000x1800" />
 
     <!-- Front camera sensor crop resolution -->
+    <local name="FRONT_CAMERA_SENSOR_CROP_RESOLUTION_4BY3_LARGE" value="3264x2448"/>
     <local name="FRONT_CAMERA_SENSOR_CROP_RESOLUTION_4BY3_MEDIUM" value="3264x2448"/>
     <local name="FRONT_CAMERA_SENSOR_CROP_RESOLUTION_16BY9_LARGE" value="3264x1836"/>
     <local name="FRONT_CAMERA_SENSOR_CROP_RESOLUTION_1BY1_LARGE" value="2448x2448"/>
