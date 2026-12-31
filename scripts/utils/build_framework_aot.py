@@ -455,9 +455,9 @@ build_arch() {{
   local arch=$1 q=$2 compiler=$3 isa=$4 v=$5 base=$6
   local c="--instruction-set=$isa --instruction-set-variant=${{v:-generic}} --instruction-set-features=default --android-root=out/empty --compiler-filter=speed --profile-file=$w/boot.prof --generate-mini-debug-info --no-watch-dog -j6 --runtime-arg -Xms64m --runtime-arg -Xmx512m"
   echo "dex2oat: building $arch primary boot images"
-  nice -n 10 $q $ART/$compiler $c $y --image="$out/$arch/boot.art" --oat-file="$out/$arch/boot.oat" --oat-location=/system/framework/$arch/boot.oat --base=$base --runtime-arg -Xbootclasspath:$DCP --runtime-arg -Xbootclasspath-locations:$DCP > "$w/primary-$arch.log" 2>&1 || {{ echo "$arch primary dex2oat failed"; tail -n 30 "$w/primary-$arch.log"; exit 1; }}
+  nice -n 10 $q $ART/$compiler $c $y --image="$out/$arch/boot.art" --oat-file="$out/$arch/boot.oat" --oat-location=/system/framework/$arch/boot.oat --base=$base --runtime-arg -Xbootclasspath:$DCP --runtime-arg -Xbootclasspath-locations:$DCP > "$w/primary-$arch.log" 2>&1 || {{ rc=$?; echo "$arch primary dex2oat failed rc=$rc"; cat "$w/primary-$arch.log"; exit 1; }}
   echo "dex2oat: building $arch extension boot images"
-  nice -n 10 $q $ART/$compiler $c --boot-image="$out/boot.art" $x --single-image --image="$w/$arch/boot.art" --oat-file="$w/$arch/boot.oat" --oat-location=/system/framework/$arch/boot.oat --runtime-arg -Xbootclasspath:$BCP --runtime-arg -Xbootclasspath-locations:$BCP > "$w/ext-$arch.log" 2>&1 || {{ echo "$arch extension dex2oat failed"; tail -n 30 "$w/ext-$arch.log"; exit 1; }}
+  nice -n 10 $q $ART/$compiler $c --boot-image="$out/boot.art" $x --single-image --image="$w/$arch/boot.art" --oat-file="$w/$arch/boot.oat" --oat-location=/system/framework/$arch/boot.oat --runtime-arg -Xbootclasspath:$BCP --runtime-arg -Xbootclasspath-locations:$BCP > "$w/ext-$arch.log" 2>&1 || {{ rc=$?; echo "$arch extension dex2oat failed rc=$rc"; cat "$w/ext-$arch.log"; exit 1; }}
   mv "$w"/$arch/* "$out/$arch/"
   [ -s "$out/$arch/boot-framework.oat" ] && [ -s "$out/$arch/boot-framework-adservices.oat" ] || {{ echo "$arch boot images missing"; exit 1; }}
 }}

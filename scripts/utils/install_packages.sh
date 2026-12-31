@@ -106,6 +106,27 @@ deps_install_debian() {
         fi
     done
 
+    # The qemu 10.2 arm user emulator on Ubuntu 26.04 kills dex2oat32
+    # silently after about two minutes (run 53051506599), while arm64 works.
+    # When the distro no longer ships real qemu-*-static binaries, fetch the
+    # known-good static build from Ubuntu noble (qemu 8.2) instead.
+    if [ ! -e /usr/bin/qemu-aarch64-static ]; then
+        qemu_deb="qemu-user-static_8.2.2+ds-0ubuntu1.16_amd64.deb"
+        qemu_url="http://security.ubuntu.com/ubuntu/pool/universe/q/qemu/$qemu_deb"
+        qemu_sha256="a8f4e6121b7d1710885ba00fdb1e5a8256fb396f12ade2da9ed8a3693ad6d1bd"
+        qemu_tmp="$(mktemp -d)"
+        echo "Fetching noble qemu-user-static for the framework AOT build..."
+        curl -fsSL "$qemu_url" -o "$qemu_tmp/$qemu_deb"
+        echo "$qemu_sha256  $qemu_tmp/$qemu_deb" | sha256sum -c -
+        dpkg-deb -x "$qemu_tmp/$qemu_deb" "$qemu_tmp/root"
+        for arch in aarch64 arm; do
+            sudo install -m 0755 "$qemu_tmp/root/usr/bin/qemu-$arch-static" "/usr/local/bin/qemu-$arch-static"
+        done
+        rm -rf "$qemu_tmp"
+    fi
+    qemu-aarch64-static --version | head -n 1
+    qemu-arm-static --version | head -n 1
+
     echo -e "\n¡All dependencies checked and updated!"
 }
 
