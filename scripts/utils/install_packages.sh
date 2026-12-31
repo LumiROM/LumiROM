@@ -71,7 +71,7 @@ deps_install_debian() {
         fontconfig
         python3-protobuf
         libprotobuf32t64
-        qemu-user-static
+        qemu-user-binfmt
         bubblewrap
     )
 
