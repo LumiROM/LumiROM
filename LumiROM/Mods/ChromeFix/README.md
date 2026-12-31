@@ -51,13 +51,18 @@ the upstream fix: `is_registered()` should ignore closed entries, and
 
 | File | sha256 |
 |---|---|
-| `libzygote.dylib.so` in this mod (patched) | `4887b2096005c3e01b471922c1777d0fd1f06c70f58476c51537bd7b61450d9e` |
-| Stock A34 library | `f7c7c35fb02ad3aee4bd99f6abb6aad8cfde63409b620063e8bdf23621914788` |
+| `libzygote.dylib.so` in this mod (patched) | `ad9095d0587638eb568fbb14f07f0826d687de82b46d803297e1b2ef9c0836ae` |
+| Stock A17 library (`A175FXXS8DZK3`) | `72ab5294431ff098e6a6329eca5c24b4ddc0a89cbeff4b9ad9a533d1bdebc4c5` |
 
-Only 4 bytes differ between the two. Size: 305336 bytes.
+Only 4 bytes differ between the two. Size: 321720 bytes (the A17 build keeps
+the same `.text` layout and symbol addresses as the A34 build, with 16 KB
+segment alignment adding 16384 padding bytes).
 
 ## Notes
 
+- Rebased on the A17 4G base (`A175FXXS8DZK3`, One UI 9 / Android 17) for the
+  `a17-rebase` branch. The `reset_for_subspecies` symbol is still at `0x27dd4`,
+  `bl audit` at `0x27eb0`, and the `Ok(())` path at `0x27edc`.
 - Verified on LumiROM 9.0.2 (`A346BXXUHGZJ8`): the patched library reproduces
   byte-for-byte the binary used by the reporter to test the fix, and the
   AppZygote starts, binds its abstract socket and spawns sandboxed renderers.

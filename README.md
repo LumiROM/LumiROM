@@ -126,7 +126,7 @@ Open your forked repository.
 #### 3. Set Your Device Model:
 Fill in the `STOCK_DEVICE` and `TARGET_DEVICE` options:
 - `STOCK_DEVICE`: your phone's model. If it is present in the /LumiROM/Devices folder of this repository (see [Supported Devices](#supported-devices)), the tool will work for your device. If not, it will not work.
-- `TARGET_DEVICE`, `TARGET_CSC` and `TARGET_IMEI`: the base firmware model (`SM-A346B`, Galaxy A34), a region code and a valid 15-digit IMEI of that base device.
+- `TARGET_DEVICE`, `TARGET_CSC` and `TARGET_IMEI`: the base firmware model (`SM-A175F`, Galaxy A17 4G), a region code and a valid 15-digit IMEI of that base device.
 
 > [!NOTE]
 > The `All Devices` workflow (Matrix) is only intended for the developer, as it builds LumiROM for every supported device at once in a single run. If you are building from a fork, always use the `LumiROM Tools` workflow instead.
@@ -183,10 +183,10 @@ cd LumiROM
 > ```
 
 #### 2. Choose your options:
-Only the stock model, region and IMEI are required - everything else has a default:
+Only the stock model is required - everything else has a default (CSC and IMEI fall back to `BASE_CSC` / `BASE_IMEI` from `LumiROM/Devices/base.conf`):
 
 ```bash
-bash build_local.sh -s SM-A325F -c DBT -i 353117555323497
+bash build_local.sh -s SM-A325F
 ```
 
 This is the official profile: AI is disabled by default. Add `--ai` if you want to build with Galaxy AI.
@@ -194,8 +194,8 @@ This is the official profile: AI is disabled by default. Add `--ai` if you want 
 | Option | Meaning |
 | :--- | :--- |
 | `-s, --stock` | Your phone model - must be one of the supported models (e.g. `SM-A325F`) |
-| `-c, --csc` | Region code of the base firmware (e.g. `DBT`) |
-| `-i, --imei` | A valid 15-digit IMEI of the base device - you can find examples inside `build_local.sh` |
+| `-c, --csc` | Optional region code of the base firmware - defaults to `BASE_CSC` from `LumiROM/Devices/base.conf` |
+| `-i, --imei` | Optional valid 15-digit IMEI of the base device - defaults to `BASE_IMEI` from `LumiROM/Devices/base.conf` |
 | `-t, --target` | Base device to port from - auto-derived from your stock model if omitted |
 | `-m, --maintainer` | Your name - defaults to your git username |
 | `--no-mods` | Exclude mods (LumiFota app, Vulkan fix, VoLTE fix, tweaks, wallpapers) |
@@ -229,7 +229,7 @@ bash scripts/firmware/cache_manager.sh clear     # Clear cached images
 ```
 
 > [!TIP]
-> The base firmware (Galaxy A34) is identical for every supported device, so I keep it unpacked in a public Hugging Face bucket. A local build pulls the images from that public bucket in a couple of minutes instead of downloading ~8.3 GB from Samsung (no configuration needed); if the bucket is unreachable it falls back to Samsung automatically. Maintainers can refresh the bucket with `bash scripts/firmware/fw_bucket.sh mirror` (it also runs weekly in Actions as `Firmware mirror`).
+> The base firmware (Galaxy A17 4G) is identical for every supported device, so I keep it unpacked in a public Hugging Face bucket. A local build pulls the images from that public bucket in a couple of minutes instead of downloading ~7.4 GB from Samsung (no configuration needed); if the bucket is unreachable it falls back to Samsung automatically. Maintainers can refresh the bucket with `bash scripts/firmware/fw_bucket.sh mirror` (it also runs weekly in Actions as `Firmware mirror`).
 
 > [!IMPORTANT]
 > If you're building locally, the script logs everything it does. If something fails, please report the error to me via GitHub issues or on my [Telegram channel](https://t.me/LumiROMs), attaching the LOGS folder.
@@ -269,7 +269,7 @@ python3 -m scripts.tui
 ```
 
 #### 4. Fill the form and build:
-On the right panel, choose your **Stock device**, type the **CSC/region** (3 letters, always uppercased automatically) and the **IMEI** of the base device, then set your **Maintainer** name. You can also toggle mods, optional Galaxy AI, the BPF-legacy option, image-only ZIP delivery and an incremental build. The exact command is always previewed on the left.
+On the right panel, choose your **Stock device** and, optionally, the **CSC/region** (3 letters, always uppercased automatically) and the **IMEI** of the base device (they default to `BASE_CSC` / `BASE_IMEI` in `base.conf`), then set your **Maintainer** name. You can also toggle mods, optional Galaxy AI, the BPF-legacy option, image-only ZIP delivery and an incremental build. The exact command is always previewed on the left.
 
 Press **Start Build** and the build runs in the terminal panel on the left. Since it is a real terminal, colors, progress bars and `sudo` prompts all work as usual - type your password there when asked.
 

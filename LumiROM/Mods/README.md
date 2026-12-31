@@ -39,8 +39,10 @@ order=40
 ```
 
 - `order` is optional. Lower values run first; the default is `50`.
-- `devices` is optional. Example: `devices=SM-A325F,SM-A325M`. The mod is
-  skipped when `STOCK_DEVICE` and `TARGET_DEVICE` do not match.
+- `affected_devices` (or the legacy alias `devices`) is optional. Example:
+  `affected_devices=SM-A325F,SM-A325M`. The mod is skipped when `STOCK_DEVICE`
+  and `TARGET_DEVICE` do not match. `affected_devices` takes precedence when
+  both are present.
 - `overwrite=false` avoids replacing files that already exist. The default is
   `true`.
 - A `disable` file in the mod directory skips the mod.

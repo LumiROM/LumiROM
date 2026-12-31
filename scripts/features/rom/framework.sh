@@ -221,8 +221,47 @@ rom_fix_vndk() {
         rm -f "$TARGET_ROM_SYSTEM_EXT_DIR/apex/com.android.vndk"*.apex
         mkdir -p "$TARGET_ROM_SYSTEM_EXT_DIR/apex/"
         cp -rfa "$VNDKS_COLLECTION/vndk31-a16/com.android.vndk.v${STOCK_VNDK_VERSION}.apex" "$TARGET_ROM_SYSTEM_EXT_DIR/apex/"
-        sed -i "/<vendor-ndk>/,/<\/vendor-ndk>/ s|<version>[0-9]\+</version>|<version>${STOCK_VNDK_VERSION}</version>|" "$TARGET_ROM_SYSTEM_EXT_DIR/etc/vintf/manifest.xml"
     fi
+
+    # Newer bases (A17/One UI 9) no longer declare the vendor-ndk version in
+    # system_ext's VINTF manifest. Add/update it so the old target vendor
+    # (ro.vndk.version=31) is matched by the VNDK apex we just installed.
+    local VNDK_MANIFEST="$TARGET_ROM_SYSTEM_EXT_DIR/etc/vintf/manifest.xml"
+    if [ -f "$VNDK_MANIFEST" ]; then
+        if grep -q '<vendor-ndk>' "$VNDK_MANIFEST"; then
+            sed -i "/<vendor-ndk>/,/<\/vendor-ndk>/ s|<version>[0-9]\+</version>|<version>${STOCK_VNDK_VERSION}</version>|" "$VNDK_MANIFEST"
+        else
+            sed -i "s|</manifest>|    <vendor-ndk>\n        <version>${STOCK_VNDK_VERSION}</version>\n    </vendor-ndk>\n</manifest>|" "$VNDK_MANIFEST"
+            echo "${GREEN}- Added vendor-ndk v${STOCK_VNDK_VERSION} to system_ext manifest.${RESET}"
+        fi
+    fi
+}
+
+# Patch framework.jar: remove the per-draw setRequestedFrameRate logging in View.
+# It builds a stack trace for every Compose view draw, which made Quick Settings
+# noticeably janky on the A32 port.
+rom_patch_view_frame_rate_logging() {
+    if [ "$#" -ne 1 ]; then
+        echo "Usage: ${FUNCNAME[0]} <DECOMPILED_FRAMEWORK_DIR>"
+        return 1
+    fi
+
+    local FRAMEWORK_DIR="$1"
+    local FILE="$FRAMEWORK_DIR/smali_classes4/android/view/View.smali"
+    local PATCH
+    PATCH="$(pwd)/scripts/patches/framework/0001-Silence-setRequestedFrameRate-logging.patch"
+
+    if [ ! -f "$FILE" ]; then
+        echo "${RED}rom_patch_view_frame_rate_logging: View.smali not found${RESET}"
+        return 1
+    fi
+
+    if ! patch -p1 --no-backup-if-mismatch -d "$FRAMEWORK_DIR" < "$PATCH" >/dev/null 2>&1; then
+        echo "${RED}rom_patch_view_frame_rate_logging: failed to apply view logging patch${RESET}"
+        return 1
+    fi
+
+    echo "${GREEN} - Silenced View.setRequestedFrameRate logging${RESET}"
 }
 
 rom_fix_system_ext() {

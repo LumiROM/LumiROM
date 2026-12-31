@@ -160,7 +160,7 @@ class LumiTUI(App):
         if cfg.stock:
             preview = cfg.command()
         else:
-            preview = "bash build_local.sh -s <device> -c <CSC> -i <IMEI> [options]"
+            preview = "bash build_local.sh -s <device> [options]"
         self.query_one("#preview", Static).update(preview)
 
         if self._build_active:

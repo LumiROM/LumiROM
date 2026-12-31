@@ -231,9 +231,37 @@ knox_patch_knox_guard() {
     throw p0
     '
     knox_replace_smali_method "$FILE" "$METHOD_NAME_1" "$REPLACE_BODY_1"
+
+    # A17 (One UI 9) starts the hardened Knox Guard 3.0 service from
+    # SystemServer as "knoxguard_service". Disable it the same way as the
+    # legacy service so it cannot run its kgclient integrity checks or lock
+    # the device with error 8135 when the client is removed.
+    local FILE_30="${1}/smali_classes2/com/samsung/android/knoxguard30/service/KnoxGuard30Service.smali"
+    local METHOD_NAME_30=".method public constructor <init>(Landroid/content/Context;)V"
+    local REPLACE_BODY_30='
+    .locals 0
+
+    invoke-direct {p0}, Lcom/samsung/android/knoxguard/IKnoxGuardManager$Stub;-><init>()V
+
+    new-instance p0, Ljava/lang/UnsupportedOperationException;
+
+    const-string p1, "KnoxGuard is disabled"
+
+    invoke-direct {p0, p1}, Ljava/lang/UnsupportedOperationException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+    '
+    if [ -f "$FILE_30" ]; then
+        knox_replace_smali_method "$FILE_30" "$METHOD_NAME_30" "$REPLACE_BODY_30"
+    fi
+
     rm -rf "$FIRM_DIR/system/system/priv-app/KnoxGuard"
     rm -rf "$FIRM_DIR/system/system_ext/priv-app/KnoxGuard"
     rm -rf "$FIRM_DIR/system_ext/priv-app/KnoxGuard"
+    rm -f "$FIRM_DIR/system/system/etc/permissions/privapp-permissions-com.samsung.android.kgclient.xml"
+    rm -f "$FIRM_DIR/system/system/etc/permissions/signature-permissions-com.samsung.android.kgclient.xml"
+    rm -f "$FIRM_DIR/system/system/etc/sysconfig/preinstalled-packages-com.samsung.android.kgclient.xml"
+    echo "${GREEN} - KnoxGuard disabled and com.samsung.android.kgclient removed${RESET}"
 }
 
 knox_patch_ssrm() {

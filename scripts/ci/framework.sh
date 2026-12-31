@@ -115,6 +115,13 @@ recompile() {
         cp -fv "$WORK_DIR/SecSetupWizard_Global_rebuilt.apk" \
             "$FIRM_DIR/system/system/priv-app/SecSetupWizard_Global/SecSetupWizard_Global.apk"
     fi
+
+    if [ "${KEEP_STOCK_FRAMEWORK:-false}" != "true" ]; then
+        echo "Building precompiled framework ART boot images (arm64 + arm)"
+        python3 scripts/utils/build_framework_aot.py \
+            --firm-dir "$FIRM_DIR" \
+            --work-dir "$WORK_DIR"
+    fi
 }
 
 case "${1:-}" in

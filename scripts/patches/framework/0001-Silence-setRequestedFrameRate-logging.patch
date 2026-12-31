@@ -1,0 +1,47 @@
+--- a/smali_classes4/android/view/View.smali
++++ b/smali_classes4/android/view/View.smali
+@@ -64655,44 +64655,6 @@
+ 
+     if-eqz v0, :cond_1
+ 
+-    .line 37459
+-    new-instance v0, Ljava/lang/StringBuilder;
+-
+-    const-string/jumbo v1, "setRequestedFrameRate frameRate="
+-
+-    invoke-direct {v0, v1}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
+-
+-    .line 37460
+-    invoke-virtual {v0, p1}, Ljava/lang/StringBuilder;->append(F)Ljava/lang/StringBuilder;
+-
+-    const-string v1, ", this="
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0, p0}, Ljava/lang/StringBuilder;->append(Ljava/lang/Object;)Ljava/lang/StringBuilder;
+-
+-    const-string v1, ", caller="
+-
+-    .line 37461
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    const/4 v1, 0x5
+-
+-    invoke-static {v1}, Landroid/os/Debug;->getCallers(I)Ljava/lang/String;
+-
+-    move-result-object v1
+-
+-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+-
+-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+-
+-    move-result-object v0
+-
+-    .line 37459
+-    const-string v1, "View"
+-
+-    invoke-static {v1, v0}, Landroid/util/Log;->i(Ljava/lang/String;Ljava/lang/String;)I
+-
+     .line 37464
+     iput p1, p0, Landroid/view/View;->mPreferredFrameRate:F
+ 

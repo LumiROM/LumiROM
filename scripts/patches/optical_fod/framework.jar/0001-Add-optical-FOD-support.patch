@@ -1,0 +1,112 @@
+--- a/smali_classes2/android/hardware/fingerprint/HidlFingerprintSensorConfig.smali
++++ b/smali_classes2/android/hardware/fingerprint/HidlFingerprintSensorConfig.smali
+@@ -66,7 +66,7 @@
+ .end method
+ 
+ .method private blacklist mapHidlToAidlSensorConfiguration(Landroid/content/Context;)V
+-    .locals 3
++    .locals 4
+ 
+     .line 71
+     new-instance v0, Landroid/hardware/biometrics/common/CommonProps;
+@@ -141,17 +141,17 @@
+ 
+     move-result v1
+ 
+-    if-eqz v1, :cond_3
++    if-eqz v1, :cond_4
+ 
+-    if-eq v1, v0, :cond_2
++    if-eq v1, v0, :cond_3
+ 
+     const/4 v2, 0x2
+ 
+-    if-eq v1, v2, :cond_4
++    const/4 v3, 0x3
+ 
+-    const/4 v2, 0x3
++    if-eq v1, v2, :cond_2
+ 
+-    if-eq v1, v2, :cond_1
++    if-eq v1, v3, :cond_1
+ 
+     const/4 v0, 0x4
+ 
+@@ -171,7 +171,13 @@
+ 
+     goto :goto_0
+ 
++    .line 90
+     :cond_2
++    iput-byte v3, p0, Landroid/hardware/fingerprint/HidlFingerprintSensorConfig;->sensorType:B
++
++    goto :goto_0
++
++    :cond_3
+     const/4 v0, 0x5
+ 
+     .line 100
+@@ -180,11 +186,10 @@
+     goto :goto_0
+ 
+     .line 103
+-    :cond_3
++    :cond_4
+     iput-byte p1, p0, Landroid/hardware/fingerprint/HidlFingerprintSensorConfig;->sensorType:B
+ 
+     .line 106
+-    :cond_4
+     :goto_0
+     invoke-direct {p0, p1, p1, p1}, Landroid/hardware/fingerprint/HidlFingerprintSensorConfig;->setSensorLocation(III)V
+ 
+--- a/smali_classes2/android/hardware/fingerprint/FingerprintManager.smali
++++ b/smali_classes2/android/hardware/fingerprint/FingerprintManager.smali
+@@ -1302,7 +1302,7 @@
+ .method public static blacklist semGetSensorPosition()I
+     .locals 1
+ 
+-    const/4 v0, 0x4
++    const/4 v0, 0x2
+ 
+     return v0
+ .end method
+--- a/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager.smali
++++ b/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager.smali
+@@ -387,7 +387,7 @@
+     .locals 6
+ 
+     .line 1001
+-    const-string/jumbo v0, "google_touch_side,settings=3,swipe_enroll"
++    const-string/jumbo v0, "google_touch_display_optical,settings=3"
+ 
+     const-string v1, ","
+ 
+@@ -466,7 +466,7 @@
+     if-eq p0, v0, :cond_0
+ 
+     .line 992
+-    const-string/jumbo p0, "google_touch_side,settings=3,swipe_enroll"
++    const-string/jumbo p0, "google_touch_display_optical,settings=3"
+ 
+     return-object p0
+ 
+--- a/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager$Characteristics.smali
++++ b/smali_classes6/com/samsung/android/bio/fingerprint/SemFingerprintManager$Characteristics.smali
+@@ -29,7 +29,7 @@
+ 
+ .field public static final whitelist SENSOR_TYPE_ULTRASONIC:I = 0x3
+ 
+-.field private static final blacklist mConfig:Ljava/lang/String; = "google_touch_side,settings=3,swipe_enroll"
++.field private static final blacklist mConfig:Ljava/lang/String; = "google_touch_display_optical,settings=3"
+ 
+ 
+ # instance fields
+@@ -99,7 +99,7 @@
+ .method public whitelist getSensorType()I
+     .locals 0
+ 
+-    const/4 p0, 0x1
++    const/4 p0, 0x2
+ 
+     return p0
+ .end method

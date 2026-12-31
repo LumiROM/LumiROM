@@ -107,6 +107,24 @@ rom_apply_stock_config() {
     # Fix duplicate property-context prefixes (prevents init fatal bootloop).
     rom_fix_property_contexts "$EXTRACTED_FIRM_DIR"
 
+    # A17 Knox Guard 3.0 defines com.samsung.android.kgclient as vendor_kg in
+    # system_ext seapp_contexts. The client package is removed by the deknox
+    # step, so drop that unused context instead of patching vendor/passwd.
+    rom_remove_kgclient_seapp "$EXTRACTED_FIRM_DIR"
+}
+
+rom_remove_kgclient_seapp() {
+    local EXTRACTED_FIRM_DIR="${1%/}"
+    local SEAPP
+
+    for SEAPP in \
+        "$EXTRACTED_FIRM_DIR/system/system_ext/etc/selinux/system_ext_seapp_contexts" \
+        "$EXTRACTED_FIRM_DIR/system_ext/etc/selinux/system_ext_seapp_contexts"; do
+        if [ -f "$SEAPP" ] && grep -q 'name=com.samsung.android.kgclient' "$SEAPP"; then
+            sed -i '/name=com\.samsung\.android\.kgclient/d' "$SEAPP"
+            echo "${GREEN}Removed com.samsung.android.kgclient from seapp_contexts${RESET}"
+        fi
+    done
 }
 
 rom_kick() {

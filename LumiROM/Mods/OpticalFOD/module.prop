@@ -1,0 +1,8 @@
+id=opticalfod
+name=Optical FOD support
+version=1.0
+versionCode=1
+author=Luminous418
+description=Optical under-display fingerprint UI for A32-family devices.
+order=40
+affected_devices=SM-A325F,SM-A325M
