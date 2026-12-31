@@ -71,6 +71,7 @@ deps_install_debian() {
         fontconfig
         python3-protobuf
         libprotobuf32t64
+        qemu-user
         qemu-user-binfmt
         bubblewrap
     )
@@ -93,6 +94,15 @@ deps_install_debian() {
         else
             echo "${YELLOW}[+] Installing $pkg...${RESET}"
             sudo DEBIAN_FRONTEND=noninteractive apt install -y "$pkg"
+        fi
+    done
+
+    # Ubuntu 26.04 dropped the qemu-user-static package: qemu-user is the
+    # static build now, but its binaries are named qemu-<arch> without the
+    # -static suffix the AOT build looks for. Add compatibility symlinks.
+    for arch in aarch64 arm; do
+        if ! command -v "qemu-$arch-static" >/dev/null 2>&1 && command -v "qemu-$arch" >/dev/null 2>&1; then
+            sudo ln -sf "$(command -v "qemu-$arch")" "/usr/local/bin/qemu-$arch-static"
         fi
     done
 

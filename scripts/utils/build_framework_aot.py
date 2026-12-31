@@ -118,19 +118,22 @@ def parse_classpath_pb(data: bytes) -> list[str]:
     return paths
 
 
-def find_tool(name: str, env_name: str | None = None) -> str:
+def find_tool(name: str, env_name: str | None = None, *alt_names: str) -> str:
     if env_name and os.environ.get(env_name):
         candidate = os.environ[env_name]
         if os.path.isfile(candidate) and os.access(candidate, os.X_OK):
             return candidate
         die(f"{env_name}={candidate} is not executable")
-    found = shutil.which(name)
-    if not found:
-        die(
-            f"{name} not found; install qemu-user-static / bubblewrap "
-            "(scripts/utils/install_packages.sh does this automatically)"
-        )
-    return found
+    # Ubuntu 26.04 ships the static qemu-user binaries without the -static
+    # suffix (qemu-aarch64 instead of qemu-aarch64-static), so accept both.
+    for candidate_name in (name, *alt_names):
+        found = shutil.which(candidate_name)
+        if found:
+            return found
+    die(
+        f"{name} not found; install qemu-user / bubblewrap "
+        "(scripts/utils/install_packages.sh does this automatically)"
+    )
 
 
 def debugfs_cat(image: Path, guest_path: str) -> bytes:
@@ -374,8 +377,8 @@ def main() -> int:
     if not apex_dir.is_dir():
         die(f"apex directory not found: {apex_dir}")
 
-    qemu = find_tool("qemu-aarch64-static", "QEMU_AARCH64_STATIC")
-    qemu_arm = find_tool("qemu-arm-static", "QEMU_ARM_STATIC")
+    qemu = find_tool("qemu-aarch64-static", "QEMU_AARCH64_STATIC", "qemu-aarch64")
+    qemu_arm = find_tool("qemu-arm-static", "QEMU_ARM_STATIC", "qemu-arm")
     bwrap = find_tool("bwrap", "BWRAP")
     if not shutil.which("debugfs"):
         die("debugfs not found; install e2fsprogs")
